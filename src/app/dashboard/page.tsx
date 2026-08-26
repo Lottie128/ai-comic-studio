@@ -1,6 +1,7 @@
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { verifyToken } from '@/lib/auth';
+import Link from 'next/link';
 
 export default async function Dashboard() {
   const cookieStore = await cookies();
@@ -20,9 +21,9 @@ export default async function Dashboard() {
       <div className="max-w-4xl mx-auto">
         <header className="flex justify-between items-center mb-8">
           <h1 className="text-3xl font-bold">My Comics</h1>
-          <button className="bg-black text-white px-4 py-2 rounded">
+          <Link href="/editor" className="bg-black text-white px-4 py-2 rounded hover:bg-gray-800 transition">
             + New Project
-          </button>
+          </Link>
         </header>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -30,7 +31,7 @@ export default async function Dashboard() {
           <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
             <h2 className="text-xl font-semibold mb-2">Sci-Fi Adventure</h2>
             <p className="text-gray-500 text-sm mb-4">3 Episodes</p>
-            <button className="text-blue-600 hover:underline">View Episodes →</button>
+            <Link href="/editor" className="text-blue-600 hover:underline">View Episodes →</Link>
           </div>
         </div>
       </div>
